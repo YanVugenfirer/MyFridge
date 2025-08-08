@@ -3,7 +3,7 @@ import SwiftUI
 struct AddFoodView: View {
     let category: FoodCategory
     let onAdd: (FoodItem) -> Void
-    
+
     @Environment(\.presentationMode) var presentationMode
     @State private var foodName = ""
     @State private var selectedImage: UIImage?
@@ -13,13 +13,13 @@ struct AddFoodView: View {
     @State private var showingPresets = false
     @State private var imageSourceType: UIImagePickerController.SourceType = .camera
     @State private var selectedPreset: PresetFood?
-    
+
     private let presetFoods = PresetFoods.presets(for: .prepared) + PresetFoods.presets(for: .raw)
-    
+
     var filteredPresets: [PresetFood] {
         presetFoods.filter { $0.category == category }
     }
-    
+
     var body: some View {
         NavigationView {
             ScrollView {
@@ -29,13 +29,13 @@ struct AddFoodView: View {
                         Text("Add Photo")
                             .font(.headline)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                        
+
                         // Image Display
                         ZStack {
                             RoundedRectangle(cornerRadius: 16)
                                 .fill(Color.gray.opacity(0.1))
                                 .frame(height: 200)
-                            
+
                             if let image = selectedImage {
                                 Image(uiImage: image)
                                     .resizable()
@@ -48,14 +48,14 @@ struct AddFoodView: View {
                                     Image(systemName: "photo.badge.plus")
                                         .font(.system(size: 40))
                                         .foregroundColor(.gray)
-                                    
+
                                     Text("No photo selected")
                                         .foregroundColor(.gray)
                                         .font(.subheadline)
                                 }
                             }
                         }
-                        
+
                         // Image Source Buttons
                         HStack(spacing: 16) {
                             Button(action: {
@@ -71,7 +71,7 @@ struct AddFoodView: View {
                                     .cornerRadius(12)
                             }
                             .disabled(!UIImagePickerController.isSourceTypeAvailable(.camera))
-                            
+
                             Button(action: {
                                 selectedPreset = nil
                                 showingPhotosPicker = true
@@ -85,33 +85,33 @@ struct AddFoodView: View {
                             }
                         }
                     }
-                    
+
                     // Name Section
                     VStack(spacing: 16) {
                         Text("Food Name")
                             .font(.headline)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                        
+
                         TextField("Enter food name", text: $foodName)
                             .textFieldStyle(RoundedBorderTextFieldStyle())
                             .font(.body)
                     }
-                    
+
                     // Preset Foods Section
                     VStack(spacing: 16) {
                         HStack {
                             Text("Quick Add")
                                 .font(.headline)
-                            
+
                             Spacer()
-                            
+
                             Button("View All") {
                                 showingPresets = true
                             }
                             .font(.subheadline)
                             .foregroundColor(.blue)
                         }
-                        
+
                         LazyVGrid(columns: [
                             GridItem(.flexible()),
                             GridItem(.flexible()),
@@ -132,7 +132,7 @@ struct AddFoodView: View {
                                                     .foregroundColor(.white)
                                                     .font(.title3)
                                             )
-                                        
+
                                         Text(preset.name)
                                             .font(.caption)
                                             .multilineTextAlignment(.center)
@@ -147,7 +147,7 @@ struct AddFoodView: View {
                             }
                         }
                     }
-                    
+
                     Spacer(minLength: 100)
                 }
                 .padding()
@@ -161,7 +161,7 @@ struct AddFoodView: View {
                         presentationMode.wrappedValue.dismiss()
                     }
                 }
-                
+
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button("Add") {
                         addFood()
@@ -188,7 +188,7 @@ struct AddFoodView: View {
             )
         }
     }
-    
+
     private func addFood() {
         let imageData = selectedImage?.jpegData(compressionQuality: 0.8)
         let foodItem = FoodItem(
@@ -199,22 +199,22 @@ struct AddFoodView: View {
             presetIconName: selectedPreset?.systemImageName,
             presetIconColor: selectedPreset?.color.description
         )
-        
+
         onAdd(foodItem)
         presentationMode.wrappedValue.dismiss()
     }
-    
+
     private func createPresetImage(for preset: PresetFood) -> UIImage {
         let size = CGSize(width: 200, height: 200)
         let renderer = UIGraphicsImageRenderer(size: size)
-        
+
         return renderer.image { context in
             // Fill background with color
             if let cgColor = preset.color.cgColor {
                 context.cgContext.setFillColor(cgColor)
                 context.cgContext.fillEllipse(in: CGRect(origin: .zero, size: size))
             }
-            
+
             // Add icon in the center
             let iconSize: CGFloat = 100
             let iconRect = CGRect(
@@ -223,16 +223,16 @@ struct AddFoodView: View {
                 width: iconSize,
                 height: iconSize
             )
-            
+
             // Create SF Symbol as image
             if let systemImage = UIImage(systemName: preset.systemImageName) {
                 let configuration = UIImage.SymbolConfiguration(pointSize: iconSize * 0.6, weight: .bold)
                 let iconImage = systemImage.withConfiguration(configuration)
-                
+
                 // Draw the icon in white color
                 context.cgContext.setFillColor(UIColor.white.cgColor)
                 context.cgContext.setBlendMode(.normal)
-                
+
                 // Draw the icon
                 iconImage.draw(in: iconRect, blendMode: .normal, alpha: 1.0)
             }
@@ -243,13 +243,13 @@ struct AddFoodView: View {
 struct PresetFoodsView: View {
     let category: FoodCategory
     let onSelect: (PresetFood) -> Void
-    
+
     @Environment(\.presentationMode) var presentationMode
-    
+
     private var presets: [PresetFood] {
         PresetFoods.presets(for: category)
     }
-    
+
     var body: some View {
         NavigationView {
             ScrollView {
@@ -271,7 +271,7 @@ struct PresetFoodsView: View {
                                             .foregroundColor(.white)
                                             .font(.title2)
                                     )
-                                
+
                                 Text(preset.name)
                                     .font(.subheadline)
                                     .multilineTextAlignment(.center)

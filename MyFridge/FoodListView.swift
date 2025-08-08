@@ -20,18 +20,18 @@ func colorFromString(_ colorString: String) -> Color {
 struct FoodListView: View {
     let foodItems: [FoodItem]
     let onDelete: (FoodItem) -> Void
-    
+
     var body: some View {
         if foodItems.isEmpty {
             VStack(spacing: 16) {
                 Image(systemName: "refrigerator")
                     .font(.system(size: 60))
                     .foregroundColor(.gray.opacity(0.5))
-                
+
                 Text("No items yet")
                     .font(.title2)
                     .foregroundColor(.gray)
-                
+
                 Text("Tap the + button to add food items")
                     .font(.subheadline)
                     .foregroundColor(.gray.opacity(0.7))
@@ -60,7 +60,7 @@ struct FoodItemCard: View {
     let onDelete: (FoodItem) -> Void
     @State private var dragOffset = CGSize.zero
     @State private var showingDeleteConfirmation = false
-    
+
     var body: some View {
         VStack(spacing: 12) {
             // Image
@@ -68,7 +68,7 @@ struct FoodItemCard: View {
                 RoundedRectangle(cornerRadius: 12)
                     .fill(Color.gray.opacity(0.1))
                     .aspectRatio(1, contentMode: .fit)
-                
+
                 if item.isPresetIcon && item.presetIconName != nil {
                     // Display preset icon
                     VStack {
@@ -95,7 +95,7 @@ struct FoodItemCard: View {
                         .foregroundColor(.gray.opacity(0.5))
                 }
             }
-            
+
             // Name
             Text(item.name)
                 .font(.headline)

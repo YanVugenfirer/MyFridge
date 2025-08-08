@@ -4,7 +4,7 @@ struct ContentView: View {
     @StateObject private var foodStore = FoodStore()
     @State private var selectedCategory: FoodCategory = .prepared
     @State private var showingAddFood = false
-    
+
     var body: some View {
         NavigationView {
             VStack(spacing: 0) {
@@ -33,10 +33,10 @@ struct ContentView: View {
                 }
                 .padding(.horizontal)
                 .padding(.top, 8)
-                
+
                 Divider()
                     .padding(.top, 8)
-                
+
                 // Food List
                 FoodListView(
                     foodItems: foodStore.foodItems(for: selectedCategory),

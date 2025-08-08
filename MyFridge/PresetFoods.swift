@@ -18,7 +18,7 @@ struct PresetFoods {
         PresetFood(name: "Casserole", category: .prepared, systemImageName: "oven.fill", color: .purple),
         PresetFood(name: "Stir Fry", category: .prepared, systemImageName: "flame.fill", color: .mint),
     ]
-    
+
     static let rawFoods: [PresetFood] = [
         PresetFood(name: "Chicken Breast", category: .raw, systemImageName: "bird.fill", color: .pink),
         PresetFood(name: "Ground Beef", category: .raw, systemImageName: "circle.fill", color: .red),
@@ -33,7 +33,7 @@ struct PresetFoods {
         PresetFood(name: "Eggs", category: .raw, systemImageName: "oval.fill", color: .yellow),
         PresetFood(name: "Milk", category: .raw, systemImageName: "drop.fill", color: .white),
     ]
-    
+
     static func presets(for category: FoodCategory) -> [PresetFood] {
         switch category {
         case .prepared:
